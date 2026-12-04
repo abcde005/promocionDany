@@ -1,0 +1,692 @@
+/* =========================================
+1. CONFIGURACIÓN GENERAL
+========================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --azul: #080f2b;
+  --azul2: #142653;
+  --oro: #d9bf83;
+  --oro-claro: #f0dfb8;
+  --tinta: #f3f5fb;
+  --gris: #c4cde0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--azul);
+}
+
+body {
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--tinta);
+  background: linear-gradient(135deg,
+      #080f2b 0%,
+      #101d43 48%,
+      #080f2b 100%);
+  overflow-x: hidden;
+}
+
+/* =========================================
+2. PORTADA INICIAL
+========================================= */
+
+.portada {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 42%,
+      #14264d 0%,
+      #0e2042 52%,
+      #07162f 100%);
+  transition: opacity 0.9s, visibility 0.9s;
+}
+
+.portada.cerrada {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.portada::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 92%,
+      rgba(112, 143, 184, 0.07),
+      transparent 58%);
+}
+
+.portada-contenido {
+  position: relative;
+  z-index: 1;
+  width: min(700px, 92vw);
+  padding: 12px;
+  text-align: center;
+  transform: translateY(-24px);
+}
+
+.portada h1 {
+  font: clamp(36px, 5vw, 56px) / 1.1 "Great Vibes", cursive;
+  color: #fff9ee;
+  margin: 4px auto 10px;
+  text-shadow: 0 5px 25px rgba(0, 0, 0, 0.45);
+}
+
+.sobre-accion {
+  display: block;
+  width: min(430px, 78vw);
+  aspect-ratio: 731 / 524;
+  margin: 14px auto;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1300px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sobre-flotante {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: flotar-suave 4.8s ease-in-out infinite;
+  transition: transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.8s;
+}
+
+.sobre-flotante img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 3px;
+}
+
+.sobre-accion:hover .sobre-flotante {
+  transform: translateY(-6px);
+}
+
+.sobre-accion.abriendo .sobre-flotante {
+  animation: none;
+  transform: translateY(20px) rotateX(-78deg) scale(0.82);
+  opacity: 0;
+}
+
+.accion-texto {
+  margin-top: 14px;
+  font: 500 clamp(16px, 2.2vw, 22px) / 1.3 "Cormorant Garamond", serif;
+  letter-spacing: 2.5px;
+  color: #f4ead7;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+  animation: latido 2.2s infinite;
+}
+
+/* =========================================
+3. INVITACIÓN GENERAL
+========================================= */
+
+.invitacion {
+  display: none;
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  min-height: 100vh;
+  color: #f1f4fb;
+  background:
+    radial-gradient(ellipse at 50% 0%, #1b2d58 0%, transparent 48%),
+    radial-gradient(ellipse at 8% 65%, #14264c 0%, transparent 48%),
+    radial-gradient(ellipse at 92% 90%, #172950 0%, transparent 46%),
+    linear-gradient(145deg, #080f2b 0%, #101d40 50%, #080f2b 100%);
+}
+
+.invitacion.mostrar {
+  display: block;
+  animation: entrada 1s ease;
+}
+
+.contenedor-seccion {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contenedor-bienvenida {
+  width: 90%;
+  max-width: 780px;
+  margin: 45px auto 55px auto;
+  padding: 28px 20px;
+  text-align: center;
+  border-top: 1px solid rgba(212, 175, 55, 0.35);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.contenedor-bienvenida p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.55rem;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: 0.4px;
+  color: #f3e9d2;
+  margin: 0 auto;
+}
+
+/* Ajuste para celulares */
+@media (max-width: 600px) {
+  .contenedor-bienvenida {
+    margin: 30px auto 40px auto;
+    padding: 22px 12px;
+  }
+
+  .contenedor-bienvenida p {
+    font-size: 1.25rem;
+    line-height: 1.55;
+  }
+}
+
+/* =========================================
+4. CABECERA
+========================================= */
+
+.cabecera {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px 48px;
+  text-align: center;
+  color: #eef2fb;
+}
+
+.linea-oro {
+  margin: 14px auto;
+  color: var(--oro);
+  letter-spacing: 2px;
+  font-size: clamp(12px, 2.2vw, 15px);
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nombre {
+  font: 600 clamp(28px, 4.5vw, 42px) / 1.15 "Cormorant Garamond", serif;
+  letter-spacing: 3px;
+  color: #f5f3ed;
+  margin-top: 4px;
+}
+
+.promo {
+  font-size: clamp(11px, 1.5vw, 13px);
+  letter-spacing: 4px;
+  color: #e3cc96;
+  font-weight: 500;
+  margin-top: 12px;
+}
+
+.institucion {
+  font-size: clamp(11px, 1.4vw, 12.5px);
+  letter-spacing: 2px;
+  color: var(--gris);
+  margin-top: 8px;
+  max-width: 520px;
+}
+
+/* =========================================
+5. FOTOGRAFÍA
+========================================= */
+
+.marco-foto {
+  position: relative;
+  width: 150px;
+  max-width: 100%;
+  height: auto;
+  padding: 6px;
+  margin: 22px auto;
+  border: 1px solid var(--oro);
+  background: #13264d;
+  box-shadow: 0 15px 32px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.marco-foto img {
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+.iniciales {
+  display: none;
+  position: absolute;
+  inset: 6px;
+  place-items: center;
+  background: linear-gradient(145deg, #294777, #091632);
+  color: #e8d5a8;
+  font: 500 54px / 1 "Cormorant Garamond", serif;
+}
+
+/* =========================================
+6. FRASE Y FECHA
+========================================= */
+
+.frase {
+  max-width: 520px;
+  margin: 6px auto 0;
+  font: italic clamp(18px, 2.5vw, 22px) / 1.45 "Cormorant Garamond", serif;
+  color: #dde4f2;
+  padding: 0 8px;
+}
+
+.fecha-grande {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin: 24px auto 0;
+  color: #f5f3ed;
+  text-align: left;
+}
+
+.fecha-grande strong {
+  font: 600 clamp(54px, 8vw, 72px) / 1 "Montserrat", sans-serif;
+  color: #fff9ee;
+}
+
+.fecha-grande span {
+  display: block;
+  font-size: clamp(16px, 2.4vw, 20px);
+  letter-spacing: 2.8px;
+  line-height: 1.3;
+  font-weight: 500;
+}
+
+.fecha-grande small {
+  display: block;
+  margin-top: 3px;
+  font-size: clamp(12px, 1.5vw, 14px);
+  letter-spacing: 2.2px;
+  color: #d8c28e;
+}
+
+/* =========================================
+7. SECCIONES DE LA INVITACIÓN
+========================================= */
+
+.bloque {
+  position: relative;
+  z-index: 2;
+  padding: 56px 20px;
+  color: #eef2fb;
+  text-align: center;
+}
+
+.bloque h2 {
+  font: 500 clamp(32px, 4.8vw, 44px) / 1.15 "Cormorant Garamond", serif;
+  color: #f5f3ed;
+  margin: 0 auto;
+}
+
+.descripcion-seccion {
+  max-width: 560px;
+  margin: 14px auto 0;
+  font-size: clamp(14px, 1.8vw, 15.5px);
+  line-height: 1.7;
+  color: #d5deef;
+}
+
+/* =========================================
+8. TARJETAS DE EVENTOS
+========================================= */
+
+.eventos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.evento {
+  padding: 26px 22px;
+  background: linear-gradient(145deg,
+      rgba(34, 57, 101, 0.88),
+      rgba(13, 27, 61, 0.94));
+  border: 1px solid rgba(217, 191, 131, 0.48);
+  border-radius: 4px;
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+.numero {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--oro);
+  font-weight: 600;
+}
+
+.evento h3 {
+  font: 500 clamp(24px, 3.2vw, 29px) / 1.2 "Cormorant Garamond", serif;
+  color: #f5f3ed;
+  margin: 10px 0 6px;
+}
+
+.evento b {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  color: #e3cc96;
+  margin-top: 12px;
+  margin-bottom: 10px;
+}
+
+.evento p {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #dce3f2;
+  margin-top: 4px;
+}
+
+/* =========================================
+9. MAPA Y BOTONES
+========================================= */
+
+.mapa-contenedor {
+  width: 100%;
+  max-width: 780px;
+  height: 310px;
+  margin: 26px auto 20px;
+  border: 6px solid #d8e0ed;
+  outline: 1px solid var(--oro);
+  border-radius: 2px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.mapa-contenedor iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.acciones-mapa {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.boton-mapa {
+  position: relative;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 24px;
+  background: linear-gradient(135deg, #d7bd84, #b39358);
+  color: #101b39;
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  border: 1px solid var(--oro-claro);
+  border-radius: 3px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.boton-mapa:hover {
+  background: #ead7a8;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+10. CIERRE
+========================================= */
+
+.cierre h2 {
+  max-width: 580px;
+  margin: 0 auto 16px;
+}
+
+.cierre-destacado {
+  max-width: 560px;
+  margin: 0 auto 12px;
+  font: italic clamp(18px, 2.5vw, 22px) / 1.45 "Cormorant Garamond", serif;
+  color: #ead7a8;
+}
+
+.cierre-texto {
+  max-width: 580px;
+  margin: 0 auto;
+  font-size: clamp(14px, 1.8vw, 15.5px);
+  line-height: 1.75;
+  color: #dce3f2;
+}
+
+/* =========================================
+11. PIE DE PÁGINA
+========================================= */
+
+footer {
+  position: relative;
+  z-index: 2;
+  padding: 26px 16px;
+  text-align: center;
+  background: #060b20;
+  color: #e8dfca;
+  font-size: 11px;
+  letter-spacing: 2px;
+  line-height: 1.8;
+  border-top: 1px solid rgba(185, 154, 94, 0.35);
+}
+
+/* =========================================
+12. NEVADA Y ANIMACIONES
+========================================= */
+
+.nevada {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.nevada-luz {
+  position: absolute;
+  top: -12px;
+  left: var(--x);
+  width: var(--tam);
+  height: var(--tam);
+  border-radius: 50%;
+  background: rgba(248, 251, 255, 0.9);
+  opacity: var(--op);
+  box-shadow: 0 0 3px 1px rgba(230, 240, 255, 0.2);
+  animation: nevar-suave var(--dur) linear var(--delay) infinite;
+  will-change: transform;
+}
+
+@keyframes flotar-suave {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes latido {
+
+  0%,
+  100% {
+    opacity: 0.78;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes entrada {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nevar-suave {
+  0% {
+    transform: translate3d(0, -4vh, 0);
+  }
+
+  100% {
+    transform: translate3d(var(--deriva), 108vh, 0);
+  }
+}
+
+/* =========================================
+13. DISEÑO RESPONSIVE (CELULAR)
+========================================= */
+
+@media (max-width: 650px) {
+  .portada-contenido {
+    transform: translateY(-20px);
+    padding: 8px;
+  }
+
+  .portada h1 {
+    font-size: clamp(34px, 9vw, 44px);
+    margin: 4px auto 8px;
+  }
+
+  .sobre-accion {
+    width: min(320px, 82vw);
+    margin: 8px auto;
+  }
+
+  .accion-texto {
+    font-size: 17px;
+    letter-spacing: 2px;
+  }
+
+  .cabecera {
+    padding: 46px 16px 36px;
+  }
+
+  .nombre {
+    letter-spacing: 2px;
+  }
+
+  .marco-foto {
+    width: 135px;
+    height: auto;
+    margin: 18px auto;
+  }
+
+  .bloque {
+    padding: 44px 16px;
+  }
+
+  .eventos {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    max-width: 440px;
+  }
+
+  .evento {
+    padding: 22px 18px;
+  }
+
+  .mapa-contenedor {
+    height: 250px;
+    border-width: 4px;
+    margin: 22px auto 16px;
+  }
+
+  .boton-mapa {
+    width: 100%;
+    max-width: 360px;
+    padding: 13px 18px;
+    font-size: 11px;
+  }
+
+  footer {
+    font-size: 10.5px;
+    padding: 22px 14px;
+  }
+}
+
+/* =========================================
+14. PANTALLAS DE POCA ALTURA
+========================================= */
+
+@media (max-height: 700px) {
+  .portada h1 {
+    font-size: clamp(32px, 4.5vw, 46px);
+    margin: 6px auto 8px;
+  }
+
+  .sobre-accion {
+    width: min(380px, 60vw);
+    margin: 8px auto;
+  }
+
+  .accion-texto {
+    margin-top: 8px;
+  }
+}
+
+/* =========================================
+15. ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .nevada-luz {
+    animation: none;
+    opacity: 0.3;
+  }
+}
